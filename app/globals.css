@@ -1,0 +1,141 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #0d1117 0%, #010409 100%);
+  color: #c9d1d9;
+  font-family: 'Fira Code', 'Segoe UI', monospace;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(13, 17, 23, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #00d9ff, #a855f7);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #a855f7, #f778ba);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #00d9ff 0%, #a855f7 50%, #f778ba 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow Effects */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.3), 0 0 40px rgba(0, 217, 255, 0.1);
+}
+
+.glow-secondary {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3), 0 0 40px rgba(168, 85, 247, 0.1);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px rgba(247, 120, 186, 0.3), 0 0 40px rgba(247, 120, 186, 0.1);
+}
+
+/* Border Gradient */
+.border-gradient {
+  position: relative;
+  background: linear-gradient(135deg, #0d1117, #1a2332) border-box;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.border-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #00d9ff, #a855f7);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0.1;
+}
+
+/* Section Spacing */
+section {
+  min-height: 100vh;
+  padding: 60px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Button Styles */
+button {
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  @apply px-8 py-3 rounded-lg font-semibold bg-gradient-to-r from-primary to-secondary hover:shadow-lg hover:shadow-primary/50 transform hover:-translate-y-1 transition-all duration-300;
+}
+
+.btn-secondary {
+  @apply px-8 py-3 rounded-lg font-semibold border-2 border-primary text-primary hover:bg-primary hover:text-dark transition-all duration-300;
+}
+
+/* Text Animations */
+@keyframes textShimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(90deg, #00d9ff, #a855f7, #f778ba, #00d9ff);
+  background-size: 1000px 100%;
+  animation: textShimmer 8s infinite linear;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 3D Transform */
+.perspective {
+  perspective: 1000px;
+}
+
+.transform-3d {
+  transform-style: preserve-3d;
+}
+
+/* Smooth Transitions */
+.smooth-transition {
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+/* Backdrop Blur */
+.backdrop-blur-custom {
+  backdrop-filter: blur(10px);
+  background: rgba(13, 17, 23, 0.7);
+}
